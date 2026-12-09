@@ -28,7 +28,7 @@
 
 label act2:
     $ dossier_enabled = True
-    scene placeholder_stables
+    scene placeholder_stables_act2
     with fade
     tl "9:40 AM.\nRazing Thunder Derby.\nStables."
     play music happy2 fadein 2.5
@@ -73,248 +73,9 @@ label act2:
 
     tt det neutral "The clandestine gambling, the mystery behind the collapsing horses… There's bound to be a clue out there!"
 
-    label racetrack1:
-        scene placeholder_granstands with fade
-        stop music
-        
-        tl "Razing Thunder Derby. \nMain Racetrack."
-        tt "I've seen this beauty of a track on my phone before, but…"
-        tt "Being here in person is something else! Just looking at this place makes me wanna sign up for the race."
+    jump act2_main_inves
 
-        # Here, the BG should change to Grandstands.
-
-        t "Damn, these rows of seats go really high, huh…? Must be about three… no, four stories tall. The breeze must feel amazing up there."
-
-        tt "Resisting the urge to aura farm on the balcony, I focus on the competitors here. Most of them seem to be taking their horses for a trot, while a handful are having trouble calming down their restless" 
-        
-        tt "animals."
-
-        x "Stop. I already told you, you're pushing the creature too early in the last stretch of your stride."
-
-       
-        t "Hm?"
-
-        # Vincent sprite here.
-        show vi angry at slightright
-       
-        with dissolve
-        x "Keep letting your nerves control the reins and you'll burn through the animal's stamina before you reach the halfway point of the track. If you don't fall off first, that is."
-
-        # Lucas sprite here.
-        show lu neutral at slightleft
-        with dissolve
-        x "I know. But I already fell behind in the last race. I can't pull any punches."
-
-        tt "Overhearing their conversation, I hop over the railing and invite myself into their chat."
-        
-        t aha "Passion is all well and good, but you might wanna wait before hitting the nitro."
-        show lu yell2
-        lu "Huh? Who are—"
-
-        show vi smile
-        v "Hoh. And how long should this guy wait, then?"
-        
-        t grin "Naturally, the horse will tell him that. It's all about body language! I'm telling you, it'll scream at you when it's time to go all out."
-
-        show vi angry
-        v "Talking to his ride? Sounds like a very inconsistent and dangerous thing to rely on. We've already measured when fatigue sets in for Lucero and when his acceleration peaks."
-
-        show lu neutral
-        lu "…"
-
-        v "Either way, spectators aren't allowed on this side of the fence, champ. You should get moving before security catches you."
-        
-        t smile "I'm actually a trainer, just like you. I'm Antonio Ortiz."
-
-        show vi smile
-        v "Vicente Ruiz. This boy here is Lucas Mendoza. I don't think I've seen you at the previous races, Antonio. Who's your jockey?"
-
-        t "Catalina Moreno. Got hired for the job today."
-
-        show vi angry
-        v "Catalina—"
-
-        show lu angry
-        lu "…Moreno?"
-        
-        tt neutral drop "Yikes. Both their faces just soured."
-        
-        t aw smile drop "Uh… I take it you two aren't on friendly terms with her?"
-
-        show vi smile2
-        v "Find me someone who is. She won't give you the time of day if you're not one of the top contestants."
-
-        show lu yell
-        lu "A nepo baby through and through. Having everything served on a silver platter from the get-go… I wouldn't be surprised if this is just a hobby for her."
-        
-        tt aw neutral right "Well, I can't really blame them for having that kind of impression of her. It's a bit harsh, though. Catalina is as serious about competing as anyone else."
-
-        show vi angry
-        v "So what does Moreno's trainer want with us? Shouldn't you be helping her prepare?"
-
-        t aw smile "That's not in her plans, apparently. I just wanted to ask the other competitors a few things about the race and the recent incidents."
-
-        show vi smile
-        v "Right, those. If Lucas is feeling up to it, you can go ahead."
-        
-        show lu smile
-        lu "I don't mind. There's still time before the race begins."
-        play music happy fadein 2.5
-
-        $ dossier.add(dp_lucas)
-        $ dossier.add(dp_vicente)
-
-        label racetrack1_investigating:
-            # Grandstands
-            # Check=Seats
-            tt neutral "I read this derby can accommodate about 100,000 people. It'll probably get a lot more crowded in a few hours, once the main event starts."
-            # When checking again
-            tt aha "If I weren't working on a case, it'd be nice to kick back and just watch the races."
-
-            # Luxury Box
-            tt neutral closed "The luxury box. Us mortals who don't want to sell one of our kidneys are forbidden from entering."
-            tt aw smile "A café, air conditioning, binoculars, an all-you-can-eat buffet, and an amazing view of the racetrack… Those VIP spectators have everything they could want."
-
-            # When checking again
-            tt neutral "While those first-class seats are reserved for VIPs, the café and the buffet aren't off-limits to the public."
-            tt aw smile drop "I'm pretty sure whatever prices they're charging over there are way out of my wallet's league, though. I'll pass."
-
-            # Main Racetrack
-            # Monitor
-            tt neutral "A screen showing recordings of the racers. You can watch the jockeys here once they go out of sight, along with the current standings."
-            tt "Given the aerial footage, they probably use a drone to film it."
-            # When checking again
-            tt grin "Heh. It would be pretty funny if someone filmed everything on horseback, staying ahead of all the other jockeys. No one can keep up with the cameraman."
-        label racetrack1_presenting:
-            show vi angry
-            v "Gonna have to turn you down, Antonio. On Lucas' behalf, that is!"
-            show vi smile
-            v "Can't let the jockey drink something weird before the race. I'll take the hit."
-            show lu smile2
-            lu "You just want to hog it for yourself."
-        label racetrack1_topic1:
-            t neutral "Know anything about the horses that keep collapsing mid-race?"
-
-            show lu neutral
-            lu "A little. Me and the rest were all chasing the lead jockey back then."
-            show lu frown
-            lu "I remember seeing her horse collapse as we approached the finish line. There wasn't much time to react."
-
-            show vi frown with dissolve
-            v "That gal Valentina went down like someone fired a cannonball at her horse. Poor thing."
-
-            show lu angry
-            lu "One after another, the best riders keep fumbling right at the end. I don't think it's just a coincidence at this point."
-            
-            show vi angry
-            v "But there's just no way all the pros make the same dumb mistake. It's unnatural."
-
-            t aw neutral right "It's really worrying. What about your horse? Is it doing okay?"
-
-            show lu smile3
-            lu "Lucero is ready to deliver. We may be lacking in speed a bit, but we'll pull through."
-
-            show lu smile2
-            lu "He's been improving lately, too. I just need to make sure I don't push him beyond his limits."
-
-            show vi smile
-
-            v "And I'm making extra sure this fella is well-fed and doesn't get the hijinks before the big moment."
-
-            t smile "Good to know. Hope you guys don't run into any issues after the race begins."
-
-            show lu angry
-            lu "…You're not hoping we'll drop out like Valentina and the others, are you?"
-
-            t neutral drop "N-no? Why would you think that?"
-
-            show lu yell
-            lu "You are Moreno's trainer."
-
-            t neutral right "…I see where you're coming from. Fair enough. But I still don't want anyone to drop out."
-
-            t aw neutral right "I mean, what's the point of competing if you can't go all out against your rivals? Training for months, only to be forced to retire like that…"
-
-            t aw smile "These folks who've put in all that effort deserve better, yeah? Even if they don't snatch first place."
-
-            show lu neutral
-            lu "…"
-
-            v "This guy gets it. That's how a race should be. If it were novice mistakes or fatigue, it wouldn't be such a big deal."
-
-            show vi smile2
-
-            v "Alas. We can only pray this gets resolved so the kids can ride as they should."
-        label racetrack1_topic2:
-            show vi angry with dissolve
-            v "Alright, young man. Spill the beans. Did the Moreno girl send you here to mess with Lucero?"
-
-            t det yell "What—no! I wouldn't do something like that! It's horrible to hurt animals just to get an advantage."
-
-            v "Then what about hurting Lucas here?"
-
-            t aw neutral drop "That's assault. I'm pretty sure security would kick me out if I tried."
-
-            v "Right you are. We already have our hands full preparing as best as we can."
-            
-            show lu angry
-            lu "We really can't afford any mistakes at this stage..."
-
-            t neutral "Why do you need to win that badly?"
-
-            v "This isn't just a hobby, kid. It's a professional career. We can't exactly have Lucas compete in races on goodwill alone."
-
-            show lu frown
-            lu "Cash prizes are usually help us keep things going, but..."
-
-            show vi smile
-            v "It would be a whole lot story with backing from a proper sponsor. But I say this kid will make it through, without or without one!"
-
-            tt neutral right "Huh... seems like they have it rough. So there jockeys who compete this way too, without any financial support.."
-
-            tt neutral "Wait, I should ask Vicente why he thinks Catalina is some kind mobster leader."
-
-            t aw neutral right "Why do you think Catalina is giving me these kinds of orders? I get that she isn't the most… amicable person, but…"
-
-            show vi frown
-            v "It's nothing against you, bud. There are just some unsavory rumors going around."
-
-            t neutral "Rumors? About Catalina?"
-
-            show lu angry
-            with dissolve
-            lu "Like how she's using her family's wealth to take ownership of the other competitors' horses and force them to quit."
-            
-            show lu neutral
-            lu "I don't know how much of that is true, but I wouldn't be surprised if someone was pulling strings behind the scenes."
-
-            t neutral drop "Wha… So you're saying she's paying her way to win? There's no way that'd go unnoticed."
-
-            v "Hence why they're just rumors. Bribing other trainers to quit their jobs, slipping the officials some cash to overlook doping…"
-
-            tt aw neutral drop "I really hate the idea of working for someone who does all that, but I can't outright deny it's possible."
-
-            t neutral drop "Hang on, is that why her previous trainer quit? Because of the rumors surrounding her, or…?"
-            show lu frown
-            lu "We don't really know. It's not like he came to tell us before quitting. Some say he got cut off from Moreno's team after being caught red-handed carrying out her orders…"
-            show vi angry
-            v "Could be the man just didn't agree with her methods and wanted none of it any longer."
-
-            t aw neutral right "Is that so…?"
-        label racetrack1_complete:
-            show vi smile
-            show lu neutral
-            v "Alright, we should get back to it. Lucero here is getting restless."
-
-            t smile "Right, of course. Thank you two for your time."
-            hide lu
-            hide vi 
-            with dissolve
-            
-            tt neutral "The duo nods at me before going back to their business."
-
-            tt neutral closed "Alright, where to go next…?"
-    label paddock1:
+label paddock1:
         scene placeholder_paddock 
         with fade
         stop music
@@ -378,43 +139,13 @@ label act2:
         play music happy2 fadein 2.5
         $ dossier.add(dp_renata)
         $ dossier.add(dp_esteban)
-        # Dossier: Presenting evidence (mate)
-        label paddock1_presenting:
-            show rena smile with dissolve
-            r "So you can be useful. I was feeling pretty thirsty."
-
-            show rena angry
-
-            r "This shit better not be lukewarm."
-
-            show est smile
-
-            e "You don't have to drink it if you don't like it, Renata."
-
-            t det yell "It isn't lukewarm! That'd defeat the point of carrying a thermos."
-
-            show rena neutral
-
-            r "We'll see about that… *sip sip sip*"
-
-            show rena smile with dissolve
-            r "…Hm. Hah! Not bad. I'll be keeping this."
-
-            t aha "Wha—oh, haha. Good one."
-
-            show rena neutral 
-            r "…"
-
-            show est smile2
-
-            e "Renata, I believe that's his…"
-
-            show rena yell
-            r "What? He can get another one."
-
-            tt what drop "This was a mistake."
-        label paddock1_investigating:
+        return
+        
+        #label paddock1_investigating:
         label paddock1_topic1:
+            show rena neutral at slightleft
+            show est neutral at slightright
+            with dissolve
             t neutral "So you said Picaro is in good health, but do you know anything about the other jockeys' horses? Any idea why they keep collapsing…?"
             
             show rena angry with dissolve
@@ -488,10 +219,13 @@ label act2:
             t "I see…"
 
             tt neutral right "I'd like to be as reassured as Esteban seems to be. But I wonder… Who actually performs these inspections? And how thorough are they, really? If there's room to manipulate the results, then…"
+            return
         label paddock1_topic2:
             t neutral "What can you tell me about Catalina?"
 
-            show rena yell2 with dissolve
+            show rena yell2 at slightleft
+            show est neutral at slightright 
+            with dissolve
 
             r "HER? That ice queen makes Elsa look warm and friendly! I can't stand her."
 
@@ -560,8 +294,9 @@ label act2:
             tt aw neutral drop "I can't say I'm thrilled about being treated like some disposable placeholder."
 
             tt neutral drop "Still, that's not what I came here for. As long as she leaves me to my own devices, this arrangement works in my favor."
+            return
         label paddock1_complete:    
-            show est smile     
+            show est smile with dissolve
             e "Oh, look at the time. We'd better wrap things up here, Renata."
 
             show rena angry with dissolve
@@ -599,8 +334,9 @@ label act2:
             tt neutral right "The two of them went back to resume the parade. Sponsors, huh...? Must be some kind of contractual obligation. I wonder how many other jockeys have to put up with that."
 
             tt aw neutral drop "I can't imagine Catalina being one of them, given what I've heard about her and her family's wealth. Ugh…"
-    label stables1:
-        scene placeholder_stables with fade
+            return
+label stables1:
+        scene placeholder_stables_act2 with fade
         # Only after moving areas once at least.
         stop music
         tl "Razing Thunder Derby.\n Stables."
@@ -657,29 +393,18 @@ label act2:
 
         tt "Who was that, anyway? I'd better ask before she starts ignoring me again."
         play music cata fadein 2.5
-        label stables1_presenting:
-            # Dossier > Presenting Mate
-            show cata neutral with dissolve
-            c "How kind of you. What brand of yerba did you use?"
-
-            t smile "Tarawii."
-            
-            show cata frown with dissolve
-            c "…You might as well have picked some grass off the ground. It wouldn't make a difference."
-            
-            show cata smile2
-            c "Next time, try using Crauz."
-
-            t aw neutral right "But I like Tarawii..."
+        return
+        
         label stables1_investigating:
             # Investigation
             # Stepladder
             t neutral right "Looks like a sturdy step ladder. Maybe someone was changing a lightbulb?"
-            show cata neutral
+            show cata neutral with dissolve
             c "It's just a regular ladder."
             t det yell "No, no, see? It folds! That makes it the natural evolution of the standard ladder!"
             show cata deadpan with dissolve
             c "…"
+            return
         label stables1_topic1:
             t neutral "Who were you talking to, Catalina? I could tell from a mile away you couldn't stand the sight of him."
             
@@ -741,6 +466,7 @@ label act2:
 
             t neutral "Interesting…"
             $ dossier.add(dp_sebastian)
+            return
         label stables1_topic2:
             t neutral drop "I, uh… I heard some unsavory rumors going around."
             show cata surprise with dissolve
@@ -768,7 +494,7 @@ label act2:
 
                 show cata angry
                 c "…If you've already made up your mind, there's not much more for me to say."
-                jump stables1_complete
+                return
             label rumors_no:
                 t neutral right "Rumors are just that. Rumors. I need solid evidence to back those claims. That's why I'm asking you directly."
 
@@ -776,7 +502,7 @@ label act2:
                 c "…You're acting as if my word alone were indisputable proof."
 
                 t neutral "Well, it might not be, but it's reassuring to hear it from you nonetheless."
-                jump stables1_complete
+                return
          
         label stables1_complete:
             show cata frown with dissolve
@@ -823,8 +549,10 @@ label act2:
 
             c "First off, no trainer of mine would wear recycled clothing. Second, I have no interest in letting you wear the clothes of a coward who quit. They've already been disposed of."
 
+            hide cata with dissolve
             tt what det drop "So much for that."
-    label lockers1:
+            return
+label lockers1:
         scene placeholder_lockers
         with fade
         stop music
@@ -935,33 +663,50 @@ label act2:
         play music enzo fadein 2.5
         $ dossier.add(dp_lorenzo)
         $ dossier.add(dp_medina)
-        label lockers1_investigating:
-            # Weighing Scale
-            tt neutral "A weighing scale used by the jockeys. They have to meet a specific weight requirement before competing."
+        return
+        label lockers1_investigating_lockers:
+            # # Weighing Scale
+            # tt neutral "A weighing scale used by the jockeys. They have to meet a specific weight requirement before competing."
 
-            # Recheck
-            tt smile "Let me test it out... 168 lbs. Yup, it's working properly."
-
-
+            # # Recheck
+            # tt smile "Let me test it out... 168 lbs. Yup, it's working properly."
+            if "act2_inves_locker_examine" in seen_once_labels:
+                call act2_inves_locker_re_examine
+            else:
+                $ callonce ("act2_inves_locker_examine")
+            return
+            
             # Lockers
+            label act2_inves_locker_examine:
             tt neutral "A row of lockers for the jockeys. Do they get assigned one, or can they just pick whichever one is available?"
-
-            # Recheck
+            return
+            label act2_inves_locker_re_examine:
+            # # Recheck
             tt det smile "We trainers have a separate locker room elsewhere. If it's empty, I might use it to transform into El Leopardo!"
 
             tt aw smile"…If the situation calls for it, anyway. But I doubt it."
-
-            # Riding Equipment
+            return
+        label lockers_inves_gear:
+            if "act2_inves_gear_examine" in seen_once_labels:
+                call act2_inves_gear_re_examine
+            else:
+                $ callonce ("act2_inves_gear_examine")
+            return
+            
+            label act2_inves_gear_examine:
+            # # Riding Equipment
             tt neutral right "Helmets, goggles, boots... Everything you'd need to stay safe on the track."
-
-            # Recheck
+            return
+            label act2_inves_gear_re_examine:
+            # # Recheck
             tt aha "Personally, I prefer going at it without a helmet. It's more stylish, and you can feel the wind... Such a rush."
+            return
         label lockers1_topic1:
             # The Razing Thunder Derby (Single Topic)
 
             t neutral "What can you tell me about the competition? What makes it so prestigious?"
 
-            show en yell
+            show en yell at left with dissolve
 
             en "My boy! Are those eyes of yours just for decoration? Have you not taken a single look around you?"
 
@@ -995,7 +740,8 @@ label act2:
 
             t aw smile drop "I-I'm good, thanks. Since you brought up betting, do you know anything about people running clandestine gambling operations based on the race results?"
 
-            show me smile3
+            show me smile3 at slightright
+            with dissolve
 
             me "Yes, Villarreal. Know anything about that? You love keeping your customers hooked on betting."
 
@@ -1033,8 +779,8 @@ label act2:
             show me sweat2
 
             me "Tch…"
+            return
             
-            jump lockers1_complete
         label lockers1_complete:
             show en smile with dissolve
             en "Well now, I'm afraid I have quite a few matters that require my personal attention."
@@ -1126,7 +872,8 @@ label act2:
             t what drop "There she goes…"
 
             tt neutral closed "I should give this a proper read when I get the chance. For now, I'll add it to my Dossier."
-    label act2_inves_complete:
+            return
+label act2_inves_complete:
         with fade
         # Phone Call / Ringtone / something
         play sound "new_fashion_tone.ogg" fadein 0.5
@@ -1166,7 +913,7 @@ label act2:
         with move
        
         jump parking
-    label parking:
+label parking:
         scene placeholder_parkinglot
         with fade
         stop music
@@ -1492,4 +1239,5 @@ label act2:
             show tony det neutral at right
             with move
             # Act 2 End
-    jump act3
+            $ aai_travel_done = []
+            jump act3

@@ -59,7 +59,7 @@ Wacky Witness
 Material Creep
 """
 
-define CREDITS_TEXT = """
+define CREDITS_TEXT = _("""
 {size=+14}{b}Razing Thunder{/b}{/size}
 
 {size=-6}...{/size}
@@ -81,6 +81,12 @@ define CREDITS_TEXT = """
 {b}Additional Art{/b}
 [author]
 
+{b}Background Pictures{/b}
+pixabay.com
+
+{b}Ace Attorney Bubble Font by{/b}
+BMatsantos
+
 {b}Music{/b}
 PeriTune (peritune.com)
 {i}[track_list]{/i}
@@ -90,9 +96,6 @@ Joseph SARDIN - BigSoundBank.com
 
 {b}Engine{/b}
 Ren’Py by PyTom and contributors
-
-{b}Beta Testers{/b}
-TBA
 
 {b}Special Thanks{/b}
 Everyone who read it to the end.
@@ -104,7 +107,7 @@ Everyone who read it to the end.
 {size=-4}© 2026 [author]. All rights reserved.
 Version [_version]
 https://demonraken.itch.io/razing-thunder{/size}
-"""
+""")
 
 
 ## --------------------------------------------------------------- transforms ---
@@ -191,8 +194,10 @@ label ending_sequence:
     $ ending_skipped = False
     $ quick_menu = False
 
-    play music ending
-
+    if not is_demo:
+        play music ending
+    else:
+        play music embrace_offvo
     if ENDING_HORSE_SCALE > 0:
         show ctc_horse at ending_horse
 
@@ -219,7 +224,7 @@ label ending_sequence:
 
     if not ending_skipped:
         pause 0.8
-        show text "Thank you for playing!":
+        show text _("Thank you for playing!"):
             xalign 0.5
             yalign 0.6
             alpha 0.0
